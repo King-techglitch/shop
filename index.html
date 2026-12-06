@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b5c3b" />
+  <title>Rwanda Shop — Shop Rwanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="demo-bar">Sample marketplace experience · Product listings and sellers are examples</div>
+  <header class="header">
+    <div class="header-main shell">
+      <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+      <a class="brand" href="#" aria-label="Rwanda Shop home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><strong>Rwanda</strong><b>Shop</b></span>
+      </a>
+      <div class="location-button" id="locationButton" role="button" tabindex="0">
+        <span class="location-pin">⌖</span>
+        <span><small>Deliver to</small><strong id="locationLabel">Kigali</strong></span>
+      </div>
+      <form class="search" id="searchForm" role="search">
+        <select id="searchCategory" aria-label="Search category">
+          <option value="all">All</option><option>Phones & Electronics</option><option>Fashion</option><option>Home & Kitchen</option><option>Beauty</option><option>Groceries</option><option>Books & School</option><option>Baby & Kids</option><option>Agriculture</option><option>Local Crafts</option>
+        </select>
+        <input id="searchInput" autocomplete="off" placeholder="Search products, brands and categories" aria-label="Search" />
+        <button type="submit" aria-label="Search">⌕</button>
+        <div class="suggestions" id="suggestions"></div>
+      </form>
+      <button class="header-action language-button" id="languageButton"><span>🌐</span><span><small>Language</small><strong id="languageLabel">English</strong></span></button>
+      <button class="header-action" id="accountButton"><span>◎</span><span><small>Hello, sign in</small><strong>Account</strong></span></button>
+      <button class="header-action cart-action" id="cartButton"><span class="cart-icon">🛒<b id="cartCount">0</b></span><strong>Cart</strong></button>
+    </div>
+    <nav class="nav shell" id="mainNav">
+      <button class="categories-button" id="categoryMenuButton">☰ <strong>All categories</strong></button>
+      <a href="#products" data-category="Phones & Electronics">Phones & Electronics</a>
+      <a href="#products" data-category="Fashion">Fashion</a>
+      <a href="#products" data-category="Home & Kitchen">Home & Kitchen</a>
+      <a href="#products" data-category="Groceries">Groceries</a>
+      <a href="#products" data-category="Local Crafts">Local Crafts</a>
+      <a href="#seller">Sell on Rwanda Shop</a>
+      <a class="support-link" href="#support">Customer Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <aside class="category-panel" id="categoryPanel">
+        <a href="#products" data-category="Phones & Electronics"><span>◫</span> Phones & Electronics <b>›</b></a>
+        <a href="#products" data-category="Fashion"><span>♙</span> Fashion <b>›</b></a>
+        <a href="#products" data-category="Home & Kitchen"><span>⌂</span> Home & Kitchen <b>›</b></a>
+        <a href="#products" data-category="Beauty"><span>◇</span> Beauty <b>›</b></a>
+        <a href="#products" data-category="Groceries"><span>♧</span> Groceries <b>›</b></a>
+        <a href="#products" data-category="Books & School Supplies"><span>▤</span> Books & School Supplies <b>›</b></a>
+        <a href="#products" data-category="Baby & Kids"><span>◉</span> Baby & Kids <b>›</b></a>
+        <a href="#products" data-category="Agriculture"><span>♧</span> Agriculture <b>›</b></a>
+        <a href="#products" data-category="Local Crafts"><span>✦</span> Local Crafts <b>›</b></a>
+      </aside>
+      <div class="hero-banner">
+        <div class="hero-copy">
+          <span class="eyebrow">SUPPORT RWANDAN SHOPS</span>
+          <h1>Everything you need,<br><em>closer to home.</em></h1>
+          <p>Discover trusted local sellers and everyday essentials, delivered across Rwanda.</p>
+          <button class="primary-button" id="shopNow">Shop now <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-label="Rwandan marketplace illustration">
+          <div class="sun"></div><div class="hill hill-one"></div><div class="hill hill-two"></div>
+          <div class="basket"><i></i><i></i><i></i><i></i></div>
+          <div class="phone"><b>R</b><small>Rwanda Shop</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip shell">
+      <div><span>✓</span><p><strong>Verified sellers</strong><small>Seller status clearly shown</small></p></div>
+      <div><span>🚚</span><p><strong>Delivery across Rwanda</strong><small>Choose province and district</small></p></div>
+      <div><span>↩</span><p><strong>Easy returns</strong><small>Clear seller return policies</small></p></div>
+      <div><span>♜</span><p><strong>Secure checkout</strong><small>Transparent payment steps</small></p></div>
+    </section>
+
+    <section class="content shell" id="products">
+      <aside class="filters">
+        <div class="filter-heading"><strong>Filters</strong><button id="clearFilters">Clear all</button></div>
+        <details open><summary>Category</summary><div id="categoryFilters" class="check-list"></div></details>
+        <details open><summary>Price range</summary><div class="price-range"><label><input type="number" id="minPrice" placeholder="Min" min="0"> RWF</label><span>—</span><label><input type="number" id="maxPrice" placeholder="Max" min="0"> RWF</label></div></details>
+        <details open><summary>Seller location</summary><div class="check-list" id="locationFilters"></div></details>
+        <details open><summary>Customer rating</summary><div class="check-list rating-filter"><label><input type="checkbox" value="4"> <span>★★★★☆</span> 4 & up</label><label><input type="checkbox" value="3"> <span>★★★☆☆</span> 3 & up</label></div></details>
+        <details><summary>Delivery speed</summary><div class="check-list"><label><input type="checkbox" value="same"> Same / next day</label><label><input type="checkbox" value="fast"> Within 3 days</label></div></details>
+      </aside>
+
+      <div class="catalog">
+        <div class="catalog-heading"><div><span class="section-kicker">CURATED FOR YOU</span><h2>Popular near you</h2></div><button id="sortButton">Sort: Popular <span>⌄</span></button></div>
+        <div class="product-grid" id="productGrid"></div>
+        <button class="load-more" id="loadMore">Load more products</button>
+      </div>
+    </section>
+
+    <section class="local-banner shell" id="seller">
+      <div><span class="section-kicker">GROW WITH US</span><h2>Bring your shop to Rwanda Shop</h2><p>Reach customers in Kigali and all across Rwanda.</p></div>
+      <button class="secondary-button" id="sellerButton">Start selling <span>→</span></button>
+    </section>
+
+    <section class="support-shell" id="support">
+      <div class="shell support-grid">
+        <div><h3>Need help?</h3><p>Our sample support centre is available 24/7.</p></div>
+        <a href="#">Contact support <b>›</b></a>
+        <a href="#">Returns & refunds <b>›</b></a>
+        <a href="#">Safe shopping <b>›</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-grid">
+      <div class="footer-brand"><a class="brand light" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span><strong>Rwanda</strong><b>Shop</b></span></a><p>Rwandan products, from local hands to every home.</p></div>
+      <div><h4>Shop</h4><a>All categories</a><a>Deals</a><a>New arrivals</a></div>
+      <div><h4>Help</h4><a>Customer support</a><a>Track order</a><a>Delivery information</a></div>
+      <div><h4>Sell</h4><a>Seller centre</a><a>Seller policies</a><a>Become a supplier</a></div>
+    </div>
+    <div class="shell footer-bottom"><span>© 2026 Rwanda Shop · Demonstration</span><span>Sample products and prices · No real transactions</span></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-header"><h2>Your cart <span id="drawerCount">(0)</span></h2><button class="drawer-close" data-close>×</button></div>
+    <div class="drawer-body" id="cartItems"><div class="empty-cart"><span>🛒</span><h3>Your cart is empty</h3><p>Add items to start shopping.</p></div></div>
+    <div class="drawer-footer" id="cartFooter" hidden><div class="subtotal"><span>Subtotal</span><strong id="subtotal">RWF 0</strong></div><button class="primary-button full" id="checkoutButton">Go to checkout <span>→</span></button></div>
+  </aside>
+
+  <aside class="drawer location-drawer" id="locationDrawer">
+    <div class="drawer-header"><h2>Delivery location</h2><button class="drawer-close" data-close>×</button></div>
+    <div class="location-form"><label>Province<select id="province"><option>Kigali City</option><option>Eastern Province</option><option>Western Province</option><option>Northern Province</option><option>Southern Province</option></select></label><label>District<select id="district"><option>Gasabo</option><option>Kicukiro</option><option>Nyarugenge</option></select></label><label>Sector<input id="sector" value="Kimironko"></label><label>Neighborhood<input id="neighborhood" value="Kibagabaga"></label><button class="primary-button full" id="saveLocation">Use this location</button></div>
+  </aside>
+
+  <dialog class="modal" id="languageModal"><form method="dialog"><div class="drawer-header"><h2>Choose language</h2><button class="drawer-close">×</button></div><div class="language-options"><button value="English" data-language="English">English <span>✓</span></button><button value="Kinyarwanda" data-language="Kinyarwanda">Kinyarwanda <span>›</span></button><button value="Français" data-language="Français">Français <span>›</span></button></div></form></dialog>
+
+  <dialog class="modal product-modal" id="productModal"><div id="productModalContent"></div></dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
